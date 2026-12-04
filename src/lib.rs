@@ -109,7 +109,10 @@ RUSTFLAGS="--cfg portable_atomic_unstable_coerce_unsized" cargo ...
 #![cfg_attr(docsrs, feature(doc_cfg))]
 #![cfg_attr(docsrs, doc(auto_cfg = false))]
 // Enable custom unsized coercions if the user explicitly opts-in to unstable cfg
-#![cfg_attr(portable_atomic_unstable_coerce_unsized, feature(coerce_unsized, unsize))]
+#![cfg_attr(
+    all(portable_atomic_unstable_coerce_unsized, feature = "alloc"),
+    feature(coerce_unsized, unsize)
+)]
 
 #[cfg(feature = "alloc")]
 extern crate alloc;

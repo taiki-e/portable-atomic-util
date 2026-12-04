@@ -47,6 +47,18 @@ jobs:
       no-std: false # covered by tools/build.sh
       sanitizer: true
       valgrind: true
+  test-unstable-coerce-unsized:
+    needs: tidy
+    uses: taiki-e/github-actions/.github/workflows/rust-test.yml@f66b66bb9fba80142eafd2a50d775209dda0daaa # 2026.12.4
+    permissions:
+      security-events: write # for github/codeql-action/* (unused)
+    with:
+      rust: nightly
+      target: x86_64-unknown-linux-gnu
+      flags: --cfg portable_atomic_unstable_coerce_unsized
+      no-std: false # covered by tools/build.sh
+      codeql: false # covered above
+      msrv: false # covered above
 
   build:
     needs: tidy
