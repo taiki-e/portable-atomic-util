@@ -108,19 +108,24 @@ macro_rules! acquire {
 /// # Examples
 ///
 /// ```
-/// use portable_atomic_util::Arc;
 /// use std::thread;
+///
+/// use portable_atomic_util::Arc;
 ///
 /// let five = Arc::new(5);
 ///
+/// let mut handles = vec![];
 /// for _ in 0..10 {
 ///     let five = Arc::clone(&five);
 ///
-///     thread::spawn(move || {
+///     handles.push(thread::spawn(move || {
 ///         assert_eq!(*five, 5);
-///     });
+///     }));
 /// }
-/// # if cfg!(miri) { std::thread::sleep(std::time::Duration::from_millis(500)); } // wait for background threads closed: https://github.com/rust-lang/miri/issues/1371
+///
+/// for handle in handles {
+///     handle.join().unwrap();
+/// }
 /// ```
 pub struct Arc<T: ?Sized> {
     ptr: NonNull<ArcInner<T>>,

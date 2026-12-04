@@ -14,7 +14,7 @@ fn main() {
     let version = match rustc_version() {
         Some(version) => version,
         None => {
-            if env::var_os("PORTABLE_ATOMIC_DENY_WARNINGS").is_some() {
+            if env::var_os("PORTABLE_ATOMIC_UTIL_DENY_WARNINGS").is_some() {
                 panic!("unable to determine rustc version")
             }
             println!(
