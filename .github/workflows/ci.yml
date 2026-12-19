@@ -18,12 +18,12 @@ concurrency:
 
 jobs:
   tidy:
-    uses: taiki-e/github-actions/.github/workflows/tidy.yml@d60460d9e528f301ee0294c6eb37f00be9cca176 # 2026.12.6
+    uses: taiki-e/github-actions/.github/workflows/tidy.yml@d5f44f5388e7b81733e9d2117de735eba19057d0 # 2026.12.19
     permissions:
       security-events: write # for github/codeql-action/*
   test:
     needs: tidy
-    uses: taiki-e/github-actions/.github/workflows/rust-test.yml@d60460d9e528f301ee0294c6eb37f00be9cca176 # 2026.12.6
+    uses: taiki-e/github-actions/.github/workflows/rust-test.yml@d5f44f5388e7b81733e9d2117de735eba19057d0 # 2026.12.19
     permissions:
       security-events: write # for github/codeql-action/*
     with:
@@ -35,7 +35,7 @@ jobs:
       valgrind: true
   test-unstable-coerce-unsized:
     needs: tidy
-    uses: taiki-e/github-actions/.github/workflows/rust-test.yml@d60460d9e528f301ee0294c6eb37f00be9cca176 # 2026.12.6
+    uses: taiki-e/github-actions/.github/workflows/rust-test.yml@d5f44f5388e7b81733e9d2117de735eba19057d0 # 2026.12.19
     permissions:
       security-events: write # for github/codeql-action/* (unused)
     with:
